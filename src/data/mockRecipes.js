@@ -1,0 +1,48 @@
+export const mockRecipes = [
+    {
+        id: 'shawarma', name: 'Chicken Shawarma Wrap', category: 'Lunch', minutes: 35,
+        difficulty: 'Medium', servings: 2, illustration: 'wrap',
+        description: 'Warm spices, tender chicken, and a little crunch. A lunch worth looking forward to.',
+        ingredients: ['300 g chicken breast, thinly sliced', '2 tbsp plain yogurt', '1 tbsp lemon juice', '1 garlic clove, crushed', '1 tsp cumin', '1 tsp paprika', '1 tbsp olive oil', '2 flatbreads', '1 tomato, sliced', '4 pickles, sliced', '2 tbsp garlic sauce'],
+        instructions: ['Mix the yogurt, lemon juice, garlic, cumin, and paprika. Coat the chicken.', 'Heat the olive oil in a skillet over medium-high heat. Cook the chicken for 8–10 minutes, turning regularly, until cooked through (74°C in the thickest piece).', 'Warm the flatbreads. Spread with garlic sauce and add chicken, tomato, and pickles.', 'Roll tightly, toast briefly in the pan if you like, and serve.'],
+        notes: 'For extra flavor, marinate the chicken in the fridge overnight.',
+    },
+    {
+        id: 'fattoush', name: 'Fattoush Salad', category: 'Lunch', minutes: 20,
+        difficulty: 'Easy', servings: 2, illustration: 'salad',
+        description: 'Crisp vegetables, toasted pita, and a bright sumac dressing.',
+        ingredients: ['1 small romaine lettuce, chopped', '2 tomatoes, diced', '1 cucumber, diced', '4 radishes, sliced', '1 small pita bread', '2 tbsp olive oil', '1 tbsp lemon juice', '1 tsp sumac', 'A handful of fresh mint', 'Salt to taste'],
+        instructions: ['Tear the pita into pieces and toast in a dry pan until crisp.', 'Combine the lettuce, tomatoes, cucumber, radishes, and mint in a bowl.', 'Whisk the olive oil, lemon juice, sumac, and salt.', 'Toss the vegetables with the dressing. Add the pita just before serving.'],
+        notes: 'Keep the pita separate until serving so it stays crunchy.',
+    },
+    {
+        id: 'pancakes', name: 'Sunday Pancakes', category: 'Breakfast', minutes: 20,
+        difficulty: 'Easy', servings: 2, illustration: 'pancakes',
+        description: 'Fluffy, golden, and made for slow mornings.',
+        ingredients: ['1 cup all-purpose flour', '1 tbsp sugar', '1 tsp baking powder', 'A pinch of salt', '1 egg', '¾ cup milk', '1 tbsp melted butter', 'A little butter for the pan'],
+        instructions: ['Mix the flour, sugar, baking powder, and salt.', 'Whisk the egg, milk, and melted butter separately. Fold into the dry ingredients until just combined.', 'Heat a lightly buttered pan over medium heat. Pour in small portions of batter.', 'Flip when bubbles appear and edges set, then cook until golden and cooked through.'],
+        notes: 'Serve with fresh fruit or a drizzle of honey.',
+    },
+    {
+        id: 'bolognese', name: 'Spaghetti Bolognese', category: 'Dinner', minutes: 45,
+        difficulty: 'Medium', servings: 2, illustration: 'pasta',
+        description: 'A comforting bowl with a rich, simple tomato sauce.',
+        ingredients: ['200 g spaghetti', '200 g ground beef', '1 small onion, diced', '1 garlic clove, minced', '400 g canned chopped tomatoes', '1 tbsp tomato paste', '1 tbsp olive oil', '1 tsp dried oregano', 'Salt and pepper', 'Parmesan to serve'],
+        instructions: ['Heat olive oil in a saucepan. Soften the onion for 5 minutes and add garlic.', 'Add the beef and cook until browned, breaking it up with a spoon.', 'Stir in tomato paste, chopped tomatoes, oregano, salt, and pepper. Simmer for 25 minutes, ensuring the beef is cooked through.', 'Cook spaghetti according to the packet. Drain, toss with the sauce, and serve with Parmesan.'],
+    },
+    {
+        id: 'mug-cake', name: 'Chocolate Mug Cake', category: 'Dessert', minutes: 10,
+        difficulty: 'Easy', servings: 1, illustration: 'cake',
+        description: 'One mug, a few pantry staples, and your chocolate fix.',
+        ingredients: ['4 tbsp all-purpose flour', '2 tbsp cocoa powder', '2 tbsp sugar', '¼ tsp baking powder', '3 tbsp milk', '1 tbsp neutral oil', '1 tbsp chocolate chips'],
+        instructions: ['Mix the flour, cocoa, sugar, and baking powder in a large microwave-safe mug.', 'Stir in milk and oil until no dry flour remains. Fold in chocolate chips.', 'Microwave on high for 60–90 seconds, checking until the cake is set; timing varies by microwave.', 'Let it cool for 2 minutes before eating. The mug will be hot.'],
+    },
+    {
+        id: 'hummus', name: 'Creamy Hummus', category: 'Snacks', minutes: 15,
+        difficulty: 'Easy', servings: 4, illustration: 'hummus',
+        description: 'Smooth, lemony, and ready for a warm piece of pita.',
+        ingredients: ['400 g canned chickpeas, drained and rinsed', '3 tbsp tahini', '2 tbsp lemon juice', '1 small garlic clove', '2 tbsp cold water, plus more as needed', '½ tsp cumin', 'Salt to taste', '1 tbsp olive oil to serve'],
+        instructions: ['Blend the tahini, lemon juice, and garlic until smooth.', 'Add chickpeas, cumin, salt, and cold water. Blend until creamy, adding water a spoonful at a time if needed.', 'Taste and adjust the lemon juice and salt.', 'Spoon into a bowl and drizzle with olive oil. Serve with pita or vegetables.'],
+        notes: 'Store covered in the refrigerator and enjoy within 3–4 days.',
+    },
+];
