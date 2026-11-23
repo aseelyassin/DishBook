@@ -1,43 +1,68 @@
 import { router, useLocalSearchParams } from 'expo-router';
+import { useState } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
+import { FoodArt } from '../components/FoodArt';
+import { Body, EmptyState, Eyebrow, Feedback, Heading, TextAction } from '../components/UI';
 import AppScreen from '../components/AppScreen';
 import AppButton from '../components/AppButton';
-import { FoodArt } from '../components/FoodArt';
-import { Body, Heading } from '../components/UI';
-import { mockRecipes } from '../data/mockRecipes';
-
+import { LibraryStatus } from '../components/LibraryStatus';
+import { DeleteConfirmation } from '../components/DeleteConfirmation';
+import { useRecipes } from '../context/RecipeContext';
+import { colors, fonts } from '../theme';
 export default function RecipeDetailsScreen() {
     const { id } = useLocalSearchParams();
-    const recipe = mockRecipes.find(item => item.id === id);
-
-    function goBack() {
+    const { recipes, loading, loadError, saving, deleteRecipe, notice, setNotice } = useRecipes();
+    const [confirm, setConfirm] = useState(false);
+    const [deleteError, setDeleteError] = useState('');
+    const recipe = recipes.find(item => item.id === id);
+    function goHome() {
         router.dismissTo('/home');
     }
-
-    if (!recipe) {
-        return (
-            <AppScreen>
-                <Heading>Recipe not found</Heading>
-                <AppButton text="Back to recipes" onPress={goBack} />
-            </AppScreen>
-        );
+    function openEditForm() {
+        router.push({ pathname: '/recipe-form', params: { id } });
     }
-
-    return (
-        <AppScreen>
-            <AppButton text="Back to recipes" onPress={goBack} />
-            <FoodArt kind={recipe.illustration} height={220} />
-            <Heading large>{recipe.name}</Heading>
-            <Body>{recipe.category} · {recipe.minutes} min · {recipe.servings} serving(s)</Body>
-            <Body>{recipe.description}</Body>
-            <Heading>Ingredients</Heading>
-            {recipe.ingredients.map((ingredient, index) => (
-                <Body key={index}>• {ingredient}</Body>
-            ))}
-            <Heading>Instructions</Heading>
-            {recipe.instructions.map((step, index) => (
-                <Body key={index}>{index + 1}. {step}</Body>
-            ))}
-            {recipe.notes && <Body>{recipe.notes}</Body>}
-        </AppScreen>
-    );
+    function askToDelete() {
+        setDeleteError('');
+        setConfirm(true);
+    }
+    function cancelDelete() {
+        setConfirm(false);
+        setNotice('Deletion cancelled. Your recipe is still here.');
+    }
+    async function handleDelete() {
+        setDeleteError('');
+        try {
+            await deleteRecipe(id);
+            setConfirm(false);
+            goHome();
+        }
+        catch {
+            setDeleteError('The recipe could not be deleted. Nothing was changed. Please try again.');
+        }
+    }
+    return <AppScreen>
+    <TextAction title="←  My recipes" onPress={goHome}/>
+    <LibraryStatus />
+    {!loading && !loadError && (recipe ? <>
+      {notice ? <View><Feedback message={notice}/><TextAction title="Dismiss message" onPress={() => setNotice('')}/></View> : null}
+      <FoodArt kind={recipe.illustration} height={220}/>
+      <Eyebrow>{recipe.category.toUpperCase()}</Eyebrow><Heading large>{recipe.name}</Heading>
+      <Text style={s.meta}>{recipe.minutes} min   /   {recipe.difficulty}   /   {recipe.servings} {recipe.servings === 1 ? 'serving' : 'servings'}</Text>
+      <Body>{recipe.description}</Body>
+      <View style={s.section}><Heading>Ingredients</Heading>{recipe.ingredients.map((ingredient, i) => <View key={i} style={s.row}><Text style={s.dot}>•</Text><Text style={s.copy}>{ingredient}</Text></View>)}</View>
+      <View style={s.section}><Heading>Let’s make it</Heading>{recipe.instructions.map((instruction, i) => <View key={i} style={s.row}><Text style={s.number}>{String(i + 1).padStart(2, '0')}</Text><Text style={s.copy}>{instruction}</Text></View>)}</View>
+      {recipe.notes ? <View style={s.note}><Eyebrow>A NOTE FROM YOUR KITCHEN</Eyebrow><Body>{recipe.notes}</Body></View> : null}
+      <AppButton text="Edit Recipe" onPress={openEditForm}/>
+      <AppButton text="Delete Recipe" onPress={askToDelete} secondary/>
+      <DeleteConfirmation visible={confirm} saving={saving} error={deleteError} onCancel={cancelDelete} onDelete={handleDelete}/>
+    </> : <EmptyState title="Recipe not found" message="This recipe is no longer in your cookbook." action="Back to Recipes" onAction={goHome}/>)}
+  </AppScreen>;
 }
+const s = StyleSheet.create({
+    meta: { fontFamily: fonts.medium, color: colors.muted, fontSize: 14 },
+    section: { gap: 16, marginTop: 8 }, row: { flexDirection: 'row', gap: 14, alignItems: 'flex-start' },
+    dot: { color: colors.terracotta, fontSize: 22, lineHeight: 25 },
+    copy: { flex: 1, fontFamily: fonts.regular, color: colors.ink, fontSize: 16, lineHeight: 26 },
+    number: { fontFamily: fonts.bold, color: colors.terracotta, fontSize: 17, lineHeight: 26, minWidth: 26 },
+    note: { borderRadius: 18, padding: 20, gap: 12, backgroundColor: colors.sage },
+});
