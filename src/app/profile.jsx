@@ -22,7 +22,7 @@ export default function ProfileScreen() {
                 return <View key={category} style={s.row}><Text style={s.label}>{category}</Text><Text style={s.amount}>{count}</Text></View>;
             })}
     </>}
-    <Body>Your recipes are kept for the current app session.</Body>
+    <Body>Your recipes are saved on this device.</Body>
     <AppButton text="Log out" secondary onPress={() => { setNotice(''); router.dismissTo('/'); }}/>
   </AppScreen>;
 }
