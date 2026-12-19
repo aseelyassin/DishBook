@@ -4,3 +4,8 @@ dist/
 output/
 .playwright-cli/
 *.tsbuildinfo
+.env
+.env.*
+!.env.example
+backend/generated/
+*.log
