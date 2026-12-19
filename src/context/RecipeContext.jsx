@@ -1,87 +1,107 @@
-import { createContext, useContext, useState, useEffect, useRef } from 'react';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { mockRecipes } from '../data/mockRecipes';
-import { loadRecipes, saveRecipes } from '../utils/recipeStore';
+import { createContext, useContext, useEffect, useState } from 'react';
+import { useAuth } from './AuthContext';
+import { api } from '../utils/api';
+
 const RecipeContext = createContext(null);
+
 export function RecipeProvider({ children }) {
+    const { token, logout } = useAuth();
     const [recipes, setRecipes] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [saving, setSaving] = useState(false);
-    const savingRef = useRef(false);
+    const [loading, setLoading] = useState(!!token);
     const [loadError, setLoadError] = useState('');
     const [notice, setNotice] = useState('');
-    const [loadAttempt, setLoadAttempt] = useState(0);
-    function reload() {
-        setLoading(true);
-        setLoadError('');
-        setLoadAttempt(attempt => attempt + 1);
+    const [saving, setSaving] = useState(false);
+    const [attempt, setAttempt] = useState(0);
+
+    async function request(path, method, body) {
+        try {
+            return await api('/recipes' + path, method, body, token);
+        } catch (error) {
+            if (error.status === 401) logout('Your session ended. Please log in again.');
+            throw error;
+        }
     }
+
+    function reload() {
+        setAttempt((previous) => previous + 1);
+    }
+
     useEffect(() => {
+        if (!token) return;
         let active = true;
-        async function readSavedRecipes() {
+
+        async function load() {
+            setLoading(true);
+            setLoadError('');
             try {
-                const savedRecipes = await loadRecipes(AsyncStorage, mockRecipes);
-                if (active)
-                    setRecipes(savedRecipes);
-            }
-            catch {
-                if (active)
-                    setLoadError('Your recipes could not be loaded. Your saved data has not been replaced. Please try again.');
-            }
-            finally {
-                if (active)
-                    setLoading(false);
+                const data = await api('/recipes', 'GET', undefined, token);
+                if (active) setRecipes(data);
+            } catch (error) {
+                if (!active) return;
+                if (error.status === 401) logout('Your session ended. Please log in again.');
+                else setLoadError(error.message);
+            } finally {
+                if (active) setLoading(false);
             }
         }
-        void readSavedRecipes();
-        return () => { active = false; };
-    }, [loadAttempt]);
-    async function saveCollection(nextRecipes, message) {
-        if (savingRef.current)
-            throw new Error('A save is already in progress.');
-        savingRef.current = true;
+
+        load();
+        return () => {
+            active = false;
+        };
+    }, [token, attempt, logout]);
+
+    async function getRecipe(id) {
+        const recipe = await request('/' + id, 'GET');
+        setRecipes((list) => list.map((item) => (item.id === id ? recipe : item)));
+        return recipe;
+    }
+
+    async function saveRecipe(input, id) {
         setSaving(true);
         try {
-            await saveRecipes(AsyncStorage, nextRecipes);
-            setRecipes(nextRecipes);
-            setNotice(message);
-        }
-        finally {
-            savingRef.current = false;
+            if (id) {
+                const edited = await request('/' + id, 'PATCH', input);
+                setRecipes((list) => list.map((item) => (item.id === id ? edited : item)));
+                setNotice('Recipe updated.');
+                return edited;
+            }
+
+            const added = await request('', 'POST', input);
+            setRecipes((list) => [added, ...list]);
+            setNotice('Recipe added to your cookbook.');
+            return added;
+        } finally {
             setSaving(false);
         }
     }
-    async function saveRecipe(input, id) {
-        if (id) {
-            const existing = recipes.find(recipe => recipe.id === id);
-            if (!existing)
-                throw new Error('Recipe not found.');
-            const editedRecipe = { ...existing, ...input };
-            const updatedRecipes = recipes.map(recipe => recipe.id === id ? editedRecipe : recipe);
-            await saveCollection(updatedRecipes, 'Recipe updated. Your changes are saved.');
-            return editedRecipe;
-        }
-        const newRecipe = {
-            id: `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`,
-            servings: 2,
-            illustration: 'salad',
-            description: 'A recipe from your own kitchen.',
-            ...input,
-        };
-        await saveCollection([...recipes, newRecipe], 'Recipe added to your cookbook.');
-        return newRecipe;
-    }
+
     async function deleteRecipe(id) {
-        const remainingRecipes = recipes.filter(recipe => recipe.id !== id);
-        if (remainingRecipes.length === recipes.length)
-            throw new Error('Recipe not found.');
-        await saveCollection(remainingRecipes, 'Recipe deleted from your cookbook.');
+        setSaving(true);
+        try {
+            await request('/' + id, 'DELETE');
+            setRecipes((list) => list.filter((item) => item.id !== id));
+            setNotice('Recipe deleted.');
+        } finally {
+            setSaving(false);
+        }
     }
-    return <RecipeContext.Provider value={{ recipes, loading, saving, loadError, notice, setNotice, reload, saveRecipe, deleteRecipe }}>{children}</RecipeContext.Provider>;
+
+    const value = {
+        recipes,
+        loading,
+        loadError,
+        reload,
+        saving,
+        notice,
+        setNotice,
+        getRecipe,
+        saveRecipe,
+        deleteRecipe,
+    };
+    return <RecipeContext.Provider value={value}>{children}</RecipeContext.Provider>;
 }
+
 export function useRecipes() {
-    const context = useContext(RecipeContext);
-    if (!context)
-        throw new Error('useRecipes must be used inside RecipeProvider.');
-    return context;
+    return useContext(RecipeContext);
 }
