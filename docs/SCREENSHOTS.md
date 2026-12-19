@@ -1,19 +1,23 @@
-# DishBook screens
+# DishBook screenshots
 
-I took these screenshots in Chrome on Windows using the Expo web build at 412 × 915. The test account and its recipes were created through the app.
+Expo web in Chrome on Windows at 412 × 915.
 
 | Welcome | Register | Log in |
 | --- | --- | --- |
 | ![Welcome](screenshots/01-welcome.png) | ![Register](screenshots/07-register.png) | ![Log in](screenshots/02-login.png) |
 
-| My cookbook | Recipe details | Add or edit |
+| Feed | Following | Top this week |
 | --- | --- | --- |
-| ![My cookbook](screenshots/03-cookbook.png) | ![Recipe details](screenshots/04-details.png) | ![Recipe form](screenshots/05-recipe-form.png) |
+| ![Feed](screenshots/11-feed.png) | ![Following](screenshots/12-following.png) | ![Top this week](screenshots/13-week.png) |
 
-| Profile | Empty cookbook | No matches |
+| My cookbook | Shared recipe | My recipe |
 | --- | --- | --- |
-| ![Profile](screenshots/06-profile.png) | ![New cookbook](screenshots/08-empty.png) | ![No matches](screenshots/09-no-results.png) |
+| ![Cookbook](screenshots/03-cookbook.png) | ![Starter](screenshots/14-starter.png) | ![Details](screenshots/04-details.png) |
 
-### Deleting a recipe
+| Add and choose a photo | Edit | Profile |
+| --- | --- | --- |
+| ![Add](screenshots/15-covers.png) | ![Edit](screenshots/05-recipe-form.png) | ![Profile](screenshots/06-profile.png) |
 
-![Confirmation before deleting](screenshots/10-confirmation.png)
+| Confirm deletion | Empty cookbook | No matches |
+| --- | --- | --- |
+| ![Delete](screenshots/10-confirmation.png) | ![Empty](screenshots/08-empty.png) | ![Search](screenshots/09-no-results.png) |

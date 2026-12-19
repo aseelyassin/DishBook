@@ -12,10 +12,14 @@ Start the server using the [setup instructions](../README.md). In Postman, add e
 | POST | `/recipes` | Add a recipe | Yes |
 | PATCH | `/recipes/:id` | Edit a recipe | Yes |
 | DELETE | `/recipes/:id` | Delete a recipe | Yes |
+| GET | `/feed` | Get shared recipes, weekly save counts and the cooks I follow | Yes |
+| POST | `/feed/:id/save` | Save my own private copy of another cook’s recipe | Yes |
+| PUT | `/feed/following/:id` | Follow a cook by user ID | Yes |
+| DELETE | `/feed/following/:id` | Stop following a cook | Yes |
 
 For protected requests, the app sends `Authorization: Bearer <token>`. The server uses the ID from the login token to check who owns the recipe.
 
-Registration and recipe creation return `201`. Deleting a recipe returns `204` with no body. Other successful requests return `200`. Errors include a JSON `error` message. Invalid input returns `400`, a missing or expired token returns `401`, and a duplicate email returns `409`.
+Registration and recipe creation return `201`. Deleting a recipe or unfollowing a cook returns `204` with no body. Other successful requests return `200`. Errors include a JSON `error` message. Invalid input returns `400`, a missing or expired token returns `401`, and a duplicate email returns `409`.
 
 ## Try it with two accounts
 

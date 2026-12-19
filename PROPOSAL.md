@@ -1,7 +1,7 @@
 # DishBook
 
-I want a simple way to keep track of dishes I actually cook. DishBook is a personal cookbook for students and home cooks who want to keep their recipes together and find them by name or ingredient.
+I wanted a cookbook for students and home cooks who like trying other people’s recipes and adjusting them to their taste.
 
-After signing up, I can add a recipe with a cover, ingredients and steps. I can edit it as I go, filter my cookbook by category and delete recipes I no longer want. Each account has its own recipes in PostgreSQL.
+I can follow a cook, see the most saved dishes of the week and keep a copy of a recipe. In my cookbook I can search by ingredient, filter by category, edit a recipe or delete it. When I post a dish, I can add my own photo and keep my notes private.
 
-The app opens on Welcome. From there I can register or log in. My cookbook leads to recipe details, the add or edit form and my profile. I can log out from my profile.
+Welcome leads to registration or login. The app then opens the feed. From there I can switch to my cookbook, open a recipe, add a dish or go to my profile to log out.

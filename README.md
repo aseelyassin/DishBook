@@ -7,11 +7,13 @@ The [Expo app](https://github.com/aseelyassin/DishBook) and the [Express API](ht
 ## What works
 
 - Create an account, log in and log out.
-- Add recipes with a cover, category, time, servings, ingredients, steps and notes.
+- Browse six starter recipes in the feed, follow cooks and see which recipes people saved most in the last seven days.
+- Pick a photo from the device, choose a cover or leave the recipe without a photo.
+- Save a private copy of a shared recipe and change it in my own cookbook.
 - Search by name or ingredient, filter by category and see recipe counts on the profile.
 - Open a recipe, edit it or delete it after confirming.
 
-Each user starts with an empty cookbook. Express checks the login token and the recipe owner. PostgreSQL keeps the recipes when the app or server closes.
+I kept the feed separate from my cookbook. The server adds six recipes from DishBook Kitchen once. New users see them straight away, but their personal cookbook only contains recipes they add or save. Deleting the last one leaves it empty.
 
 ## How to run it
 
@@ -66,11 +68,11 @@ Press `w` for web or scan the QR code using Expo Go for SDK 58. After changing t
 ## How to test it
 
 1. Tap **Create account**. Enter a name, a test email and a password with at least 8 characters. Log in with the same details. There is no shared demo account.
-2. Add a recipe. Try leaving the ingredients blank first, then fill them in and save.
-3. Edit the time, go back and search for an ingredient. Try a category that has no matches, then clear the filters.
-4. Log out from Profile. Create another account with a different email and check that its cookbook is empty.
-5. Log back into the first account. Restart the API and reopen the app. Log in to check the edited recipe is still there.
-6. Cancel a deletion, then confirm it. If that was the last recipe, the cookbook should stay empty after restarting.
+2. Open a dish in **Feed**, follow the cook and tap **Save to cookbook**. Check **Following** and **Top this week**.
+3. Tap **Add**. Try saving without ingredients first. Add a photo, fill in the missing fields and turn on **Share with the feed**. The personal notes stay private.
+4. Open **Cookbook**. Edit the time and search for an ingredient. Try a category that has no matches, then clear the filters.
+5. Log out from Profile. Create a second account. Check that it can save the shared recipe but can’t change the original or read the notes.
+6. Restart the server and sign back in. Check the edited recipe, cancel a deletion and then confirm. An empty cookbook should stay empty after restarting.
 
 Run `npm test` in the main folder for the form and search tests. The [API guide](backend/README.md) also explains how to check permissions with two accounts.
 
@@ -85,7 +87,9 @@ Run `npm test` in the main folder for the form and search tests. The [API guide]
 
 I used Chrome on Windows with the Expo web build and a local Express server. I checked that the iOS and Android bundles build. I haven't tested the full flow in Expo Go or a native development build.
 
-The app needs a connection to the API. I keep the token in memory, so closing or refreshing the app means logging in again. Tokens last one hour. Recipes are private and the cover choices are limited to six included images.
+The app needs a connection to the API. I keep the token in memory, so closing or refreshing the app means logging in again. Tokens last one hour. Sharing is off by default. Switching it off removes a recipe from the feed. People who saved a copy can keep it. Refresh the feed to get new posts. Weekly rankings count copies saved in the last seven days that are still in cookbooks.
+
+The app compresses photos and stores them with the recipe in PostgreSQL. This works for a small class project. A large feed would need separate photo storage and pagination.
 
 ## AI use
 

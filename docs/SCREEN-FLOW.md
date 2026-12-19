@@ -1,5 +1,5 @@
 # DishBook screen flow
 
-![Welcome, registration, login, cookbook, profile, details and the recipe form](screen-flow.svg)
+![Navigation from Welcome to Feed, Cookbook, Add and Profile](screen-flow.svg)
 
-New users register, then log in. Returning users can go straight to Log in. After logout, the user must sign in again to open the cookbook.
+After login the app opens Feed. Latest shows shared dishes, Following shows cooks I follow, and Top this week sorts recipes by saves. I can switch to Cookbook, add a recipe or open Profile from the bottom bar.

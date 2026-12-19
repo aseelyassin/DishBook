@@ -24,7 +24,7 @@
     <rect x="702" y="131" width="233" height="68" rx="16" fill="#DEE5D6"/>
     <text x="818.5" y="172" text-anchor="middle" fill="#344B38" font-weight="bold">Log in</text>
     <rect x="365" y="286" width="250" height="68" rx="16" fill="#344B38"/>
-    <text x="490" y="327" text-anchor="middle" fill="white" font-weight="bold">My cookbook</text>
+    <text x="490" y="327" text-anchor="middle" fill="white" font-weight="bold">Feed / Cookbook</text>
     <rect x="45" y="472" width="233" height="68" rx="16" fill="#DEE5D6"/>
     <text x="161.5" y="513" text-anchor="middle" fill="#344B38" font-weight="bold">Profile</text>
     <rect x="365" y="472" width="250" height="68" rx="16" fill="#DEE5D6"/>
@@ -38,10 +38,11 @@
       <text x="870" y="419">Add new</text>
       <text x="658" y="480">Edit</text><text x="658" y="552">Save</text>
     </g>
-    <path d="M45 598H935" stroke="#D4D6CB"/>
-    <text x="45" y="646" font-weight="bold">My cookbook</text><text x="266" y="646">Search by name or ingredient and filter by category.</text>
+    <path d="M45 584H935" stroke="#D4D6CB"/>
+    <text x="45" y="614" font-weight="bold">Feed</text><text x="266" y="614">Follow cooks or save a private copy from the weekly list.</text>
+    <text x="45" y="650" font-weight="bold">My cookbook</text><text x="266" y="650">Search by name or ingredient and filter by category.</text>
     <text x="45" y="696" font-weight="bold">Recipe details</text><text x="266" y="696">Confirm deletion to return to the cookbook. Cancel to stay here.</text>
-    <text x="45" y="746" font-weight="bold">Add / edit recipe</text><text x="266" y="746">Save to view the recipe or cancel to go back.</text>
+    <text x="45" y="746" font-weight="bold">Add / edit recipe</text><text x="266" y="746">Choose a photo, set sharing, then save or cancel.</text>
     <text x="45" y="796" font-weight="bold">Profile</text><text x="266" y="796">Log out to return to Welcome.</text>
   </g>
 </svg>
