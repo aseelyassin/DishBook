@@ -11,7 +11,11 @@ const createSchema = z.strictObject({
     minutes: z.number().int().min(1, "Enter at least one minute.").max(1440),
     difficulty: z.enum(["Easy", "Medium", "Hard"]),
     servings: z.number().int().min(1).max(100).optional(),
-    illustration: z.enum(["wrap", "salad", "pancakes", "pasta", "cake", "hummus"]).optional(),
+    illustration: z.union([
+        z.enum(["none", "wrap", "salad", "pancakes", "pasta", "cake", "hummus"]),
+        z.string().max(850000).regex(/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+={0,2}$/, "Choose a smaller JPEG photo.")
+    ]).optional(),
+    shared: z.boolean().optional(),
     description: z.string().trim().max(200).optional(),
     ingredients: z.array(z.string().trim().min(1, "Enter an ingredient."))
         .min(1, "Add at least one ingredient."),

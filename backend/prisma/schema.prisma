@@ -16,6 +16,8 @@ model User {
     email        String   @unique
     passwordHash String
     recipes      Recipe[]
+    following    User[]   @relation("Following")
+    followers    User[]   @relation("Following")
 }
 
 model Recipe {
@@ -28,10 +30,14 @@ model Recipe {
     instructions String[]
     notes        String   @default("")
     servings     Int      @default(2)
-    illustration String   @default("salad")
-    description  String   @default("A recipe from your own kitchen.")
+    illustration String   @default("none")
+    description  String   @default("")
+    shared       Boolean  @default(false)
+    sourceId     Int?
+    createdAt    DateTime @default(now())
     userId       Int
     user         User     @relation(fields: [userId], references: [id])
 
     @@index([userId])
+    @@index([userId, sourceId])
 }
