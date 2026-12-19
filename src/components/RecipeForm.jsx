@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View, Switch } from 'react-native';
 import { categories } from '../types/recipe';
 import { recipeFormSchema } from '../schemas/recipeSchema';
 import { colors, fonts } from '../theme';
 import { Feedback } from './UI';
 import AppButton from './AppButton';
 import AppTextInput from './AppTextInput';
-import { FoodArt } from './FoodArt';
+import PhotoPicker from './PhotoPicker';
 function Selection({ label, options, value, onChange }) {
     return (
         <View style={{ gap: 10 }}>
@@ -41,7 +41,9 @@ export function RecipeForm({ recipe, saving, onSave }) {
     const [minutes, setMinutes] = useState(recipe ? String(recipe.minutes) : '');
     const [servings, setServings] = useState(String(recipe?.servings ?? 2));
     const [description, setDescription] = useState(recipe?.description ?? '');
-    const [illustration, setIllustration] = useState(recipe?.illustration ?? 'pancakes');
+    const [illustration, setIllustration] = useState(recipe?.illustration ?? 'none');
+    const [shared, setShared] = useState(recipe?.shared ?? false);
+    const [busy, setBusy] = useState(false);
     const [difficulty, setDifficulty] = useState(recipe?.difficulty ?? 'Easy');
     const [ingredients, setIngredients] = useState(recipe?.ingredients.join('\n') ?? '');
     const [instructions, setInstructions] = useState(recipe?.instructions.join('\n') ?? '');
@@ -58,6 +60,7 @@ export function RecipeForm({ recipe, saving, onSave }) {
             minutes,
             servings,
             illustration,
+            shared,
             description,
             difficulty,
             ingredients,
@@ -86,23 +89,7 @@ export function RecipeForm({ recipe, saving, onSave }) {
                 error={errors.name?.[0]}
                 maxLength={100}
             />
-            <View style={{ gap: 8 }}>
-                <Text style={s.label}>Choose a cover</Text>
-                <View style={s.options}>
-                    {['pancakes', 'wrap', 'salad', 'pasta', 'cake', 'hummus'].map((photo) => (
-                        <Pressable
-                            key={photo}
-                            accessibilityRole="button"
-                            accessibilityLabel={photo + ' cover'}
-                            accessibilityState={{ selected: illustration === photo }}
-                            onPress={() => setIllustration(photo)}
-                            style={[s.cover, illustration === photo && { borderColor: colors.olive }]}
-                        >
-                            <FoodArt kind={photo} height={66} />
-                        </Pressable>
-                    ))}
-                </View>
-            </View>
+            <PhotoPicker value={illustration} onChange={setIllustration} busy={busy} setBusy={setBusy} />
             <Selection label="Category" options={categories} value={category} onChange={setCategory} />
             <View style={{ flexDirection: 'row', gap: 14 }}>
                 <View style={{ flex: 1 }}>
@@ -161,20 +148,34 @@ export function RecipeForm({ recipe, saving, onSave }) {
                 value={notes}
                 onChangeText={setNotes}
             />
+            <View style={{ backgroundColor: colors.sage, borderRadius: 18, padding: 16, gap: 8 }}>
+                <View
+                    style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}
+                >
+                    <Text style={s.label}>Share with the feed</Text>
+                    <Switch
+                        accessibilityLabel="Share with the feed"
+                        value={shared}
+                        onValueChange={setShared}
+                        trackColor={{ true: colors.olive }}
+                    />
+                </View>
+                <Text style={{ fontFamily: fonts.regular, color: colors.olive, lineHeight: 21 }}>
+                    {shared
+                        ? 'Other cooks can see your name, photo and recipe and keep a copy. Your notes stay private.'
+                        : 'Only you can see this recipe.'}
+                </Text>
+            </View>
             {saveError !== '' && <Feedback message={saveError} error />}
-            <AppButton text={saving ? 'Saving…' : saveLabel} onPress={handleSave} disabled={saving} />
+            <AppButton
+                text={saving ? 'Saving…' : saveLabel}
+                onPress={handleSave}
+                disabled={saving || busy}
+            />
         </View>
     );
 }
 const s = StyleSheet.create({
-    cover: {
-        width: '30%',
-        flexGrow: 1,
-        padding: 2,
-        borderWidth: 3,
-        borderColor: 'transparent',
-        borderRadius: 25,
-    },
     form: { gap: 22 },
     label: { fontFamily: fonts.bold, fontSize: 14, color: colors.olive },
     options: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },

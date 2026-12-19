@@ -11,9 +11,11 @@ export default function WelcomeScreen() {
     return (
         <AppScreen>
             <Logo large />
-            <FoodArt kind="wrap" height={260} />
-            <Heading large>A little book.{'\n'}A lot of flavor.</Heading>
-            <Body>Save the dishes you love and find them again by name or ingredient.</Body>
+            <FoodArt kind="pancakes" />
+            <Heading large>What’s cooking?</Heading>
+            <Body>
+                Discover dishes from other kitchens, save your favorites and share a recipe of your own.
+            </Body>
             {message !== '' && <Feedback message={message} error />}
             <View style={styles.spacer} />
             <AppButton text="Log in" onPress={() => router.push('/login')} />

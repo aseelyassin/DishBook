@@ -1,7 +1,7 @@
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors } from '../theme';
-export default function AppScreen({ children }) {
+export default function AppScreen({ children, footer }) {
     return (
         <SafeAreaView style={styles.safe}>
             <KeyboardAvoidingView
@@ -11,6 +11,7 @@ export default function AppScreen({ children }) {
                 <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
                     {children}
                 </ScrollView>
+                {footer}
             </KeyboardAvoidingView>
         </SafeAreaView>
     );
@@ -18,8 +19,8 @@ export default function AppScreen({ children }) {
 const styles = StyleSheet.create({
     safe: { flex: 1, backgroundColor: colors.cream },
     content: {
-        padding: 24,
-        gap: 20,
+        padding: 20,
+        gap: 17,
         paddingBottom: 40,
         width: '100%',
         maxWidth: 560,

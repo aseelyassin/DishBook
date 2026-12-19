@@ -9,11 +9,11 @@ import { useAuth } from '../context/AuthContext';
 import { categories } from '../types/recipe';
 import { colors, fonts } from '../theme';
 export default function ProfileScreen() {
-    const { recipes, loading, loadError } = useRecipes();
+    const { recipes, section, loading, loadError, following } = useRecipes();
     const { user, logout } = useAuth();
     return (
         <AppScreen>
-            <TextAction title="←  My recipes" onPress={() => router.dismissTo('/home')} />
+            <TextAction title={'←  ' + section} onPress={() => router.dismissTo('/home')} />
             <Heading large>Your kitchen,{'\n'}at a glance.</Heading>
             <View style={{ gap: 8 }}>
                 <Eyebrow>YOUR PERSONAL COOKBOOK</Eyebrow>
@@ -26,6 +26,10 @@ export default function ProfileScreen() {
                     <View style={s.summary}>
                         <Text style={s.count}>{recipes.length}</Text>
                         <Body>{recipes.length === 1 ? 'recipe' : 'recipes'} in your collection</Body>
+                        <Body>
+                            {recipes.filter((recipe) => recipe.shared).length} shared · {following.length}{' '}
+                            following
+                        </Body>
                     </View>
                     <Heading>By category</Heading>
                     {categories.map((category) => {

@@ -12,6 +12,9 @@ export function RecipeProvider({ children }) {
     const [notice, setNotice] = useState('');
     const [saving, setSaving] = useState(false);
     const [attempt, setAttempt] = useState(0);
+    const [section, setSection] = useState('Feed');
+    const [feed, setFeed] = useState([]);
+    const [following, setFollowing] = useState([]);
 
     async function request(path, method, body) {
         try {
@@ -35,7 +38,12 @@ export function RecipeProvider({ children }) {
             setLoadError('');
             try {
                 const data = await api('/recipes', 'GET', undefined, token);
-                if (active) setRecipes(data);
+                const community = await api('/feed', 'GET', undefined, token);
+                if (active) {
+                    setRecipes(data);
+                    setFeed(community.recipes);
+                    setFollowing(community.following);
+                }
             } catch (error) {
                 if (!active) return;
                 if (error.status === 401) logout('Your session ended. Please log in again.');
@@ -51,6 +59,31 @@ export function RecipeProvider({ children }) {
         };
     }, [token, attempt, logout]);
 
+    async function communityRequest(path, method) {
+        try {
+            return await api('/feed' + path, method, undefined, token);
+        } catch (error) {
+            if (error.status === 401) logout('Your session ended. Please log in again.');
+            throw error;
+        }
+    }
+
+    async function toggleFollow(cookId) {
+        const followed = following.some((cook) => cook.id === cookId);
+        const cook = await communityRequest('/following/' + cookId, followed ? 'DELETE' : 'PUT');
+        if (followed) setFollowing((list) => list.filter((item) => item.id !== cookId));
+        else setFollowing((list) => [...list, cook]);
+    }
+
+    async function saveCopy(id) {
+        const copy = await communityRequest('/' + id + '/save', 'POST');
+        setRecipes((list) => [copy, ...list.filter((item) => item.id !== copy.id)]);
+        setFeed((list) =>
+            list.map((item) => (item.id === id ? { ...item, weeklySaves: item.weeklySaves + 1 } : item))
+        );
+        setNotice('Saved a private copy to My cookbook.');
+    }
+
     async function getRecipe(id) {
         const recipe = await request('/' + id, 'GET');
         setRecipes((list) => list.map((item) => (item.id === id ? recipe : item)));
@@ -60,17 +93,17 @@ export function RecipeProvider({ children }) {
     async function saveRecipe(input, id) {
         setSaving(true);
         try {
+            const saved = await request(id ? '/' + id : '', id ? 'PATCH' : 'POST', input);
             if (id) {
-                const edited = await request('/' + id, 'PATCH', input);
-                setRecipes((list) => list.map((item) => (item.id === id ? edited : item)));
+                setRecipes((list) => list.map((item) => (item.id === id ? saved : item)));
                 setNotice('Recipe updated.');
-                return edited;
+            } else {
+                setRecipes((list) => [saved, ...list]);
+                setNotice(saved.shared ? 'Recipe shared with the feed.' : 'Recipe saved privately.');
             }
-
-            const added = await request('', 'POST', input);
-            setRecipes((list) => [added, ...list]);
-            setNotice('Recipe added to your cookbook.');
-            return added;
+            setSection('Cookbook');
+            reload();
+            return saved;
         } finally {
             setSaving(false);
         }
@@ -81,6 +114,8 @@ export function RecipeProvider({ children }) {
         try {
             await request('/' + id, 'DELETE');
             setRecipes((list) => list.filter((item) => item.id !== id));
+            setSection('Cookbook');
+            reload();
             setNotice('Recipe deleted.');
         } finally {
             setSaving(false);
@@ -88,6 +123,12 @@ export function RecipeProvider({ children }) {
     }
 
     const value = {
+        section,
+        setSection,
+        feed,
+        following,
+        toggleFollow,
+        saveCopy,
         recipes,
         loading,
         loadError,

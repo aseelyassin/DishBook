@@ -1,4 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
+import SaveButton from '../components/SaveButton';
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { FoodArt } from '../components/FoodArt';
@@ -12,10 +13,12 @@ import { colors, fonts } from '../theme';
 export default function RecipeDetailsScreen() {
     const params = useLocalSearchParams();
     const id = Number(params.id);
-    const { recipes, loading, loadError, saving, deleteRecipe, notice, setNotice } = useRecipes();
+    const { recipes, feed, section, loading, loadError, saving, deleteRecipe, notice, setNotice } =
+        useRecipes();
     const [confirm, setConfirm] = useState(false);
     const [deleteError, setDeleteError] = useState('');
-    const recipe = recipes.find((item) => item.id === id);
+    const community = params.feed === 'yes';
+    const recipe = (community ? feed : recipes).find((item) => item.id === id);
     function goHome() {
         router.dismissTo('/home');
     }
@@ -42,7 +45,7 @@ export default function RecipeDetailsScreen() {
     }
     return (
         <AppScreen>
-            <TextAction title="←  My recipes" onPress={goHome} />
+            <TextAction title={section === 'Feed' ? '←  Feed' : '←  My recipes'} onPress={goHome} />
             <LibraryStatus />
             {!loading &&
                 !loadError &&
@@ -54,13 +57,19 @@ export default function RecipeDetailsScreen() {
                                 <TextAction title="Dismiss message" onPress={() => setNotice('')} />
                             </View>
                         ) : null}
-                        <FoodArt kind={recipe.illustration} height={220} />
+                        <FoodArt kind={recipe.illustration} label={recipe.name} />
                         <Eyebrow>{recipe.category.toUpperCase()}</Eyebrow>
                         <Heading large>{recipe.name}</Heading>
+                        {community ? (
+                            <Body>By {recipe.user.name}</Body>
+                        ) : (
+                            <Body>{recipe.shared ? 'Shared with the feed' : 'Private recipe'}</Body>
+                        )}
                         <Text style={s.meta}>
                             {recipe.minutes} min / {recipe.difficulty} / {recipe.servings}{' '}
                             {recipe.servings === 1 ? 'serving' : 'servings'}
                         </Text>
+                        {community && <SaveButton recipe={recipe} />}
                         {!!recipe.description && <Body>{recipe.description}</Body>}
                         <View style={s.section}>
                             <Heading>Ingredients</Heading>
@@ -86,15 +95,19 @@ export default function RecipeDetailsScreen() {
                                 <Body>{recipe.notes}</Body>
                             </View>
                         ) : null}
-                        <AppButton text="Edit Recipe" onPress={openEditForm} />
-                        <AppButton text="Delete Recipe" onPress={askToDelete} secondary />
-                        <DeleteConfirmation
-                            visible={confirm}
-                            saving={saving}
-                            error={deleteError}
-                            onCancel={cancelDelete}
-                            onDelete={handleDelete}
-                        />
+                        {!community && (
+                            <>
+                                <AppButton text="Edit Recipe" onPress={openEditForm} />
+                                <AppButton text="Delete Recipe" onPress={askToDelete} secondary />
+                                <DeleteConfirmation
+                                    visible={confirm}
+                                    saving={saving}
+                                    error={deleteError}
+                                    onCancel={cancelDelete}
+                                    onDelete={handleDelete}
+                                />
+                            </>
+                        )}
                     </>
                 ) : (
                     <EmptyState

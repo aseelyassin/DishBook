@@ -12,7 +12,9 @@ export const recipeFormSchema = z.object({
         .transform(Number).pipe(z.number().min(1, 'Enter at least 1 minute.').max(1440, 'Use 1440 minutes or fewer.')),
     servings: z.string().trim().regex(/^\d+$/, 'Enter a whole number.')
         .transform(Number).pipe(z.number().min(1, 'Enter at least 1 serving.').max(100, 'Use 100 servings or fewer.')),
-    illustration: z.enum(['wrap', 'salad', 'pancakes', 'pasta', 'cake', 'hummus']),
+    illustration: z.union([z.enum(['none', 'wrap', 'salad', 'pancakes', 'pasta', 'cake', 'hummus']),
+        z.string().startsWith('data:image/jpeg;base64,').max(850000)]),
+    shared: z.boolean().default(false),
     description: z.string().trim().max(200),
     difficulty: z.enum(['Easy', 'Medium', 'Hard']),
     ingredients: z.string().transform(linesToList).pipe(z.array(z.string()).min(1, 'Add at least one ingredient.')),
