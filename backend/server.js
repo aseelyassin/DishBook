@@ -1,5 +1,6 @@
 import "dotenv/config";
 import express from "express";
+import cors from "cors";
 import users from "./routes/users.js";
 import auth from "./routes/auth.js";
 import recipes from "./routes/recipes.js";
@@ -14,6 +15,7 @@ if (!process.env.DATABASE_URL || !process.env.JWT_SECRET ||
     throw new Error("Set DATABASE_URL and JWT_SECRET in backend/.env first.");
 }
 
+app.use(cors());
 app.use(express.json());
 
 app.get("/", (req, res) => {

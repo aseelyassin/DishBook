@@ -10,6 +10,9 @@ const createSchema = z.strictObject({
     category: z.enum(["Breakfast", "Lunch", "Dinner", "Dessert", "Snacks"]),
     minutes: z.number().int().min(1, "Enter at least one minute.").max(1440),
     difficulty: z.enum(["Easy", "Medium", "Hard"]),
+    servings: z.number().int().min(1).max(100).optional(),
+    illustration: z.enum(["wrap", "salad", "pancakes", "pasta", "cake", "hummus"]).optional(),
+    description: z.string().trim().max(200).optional(),
     ingredients: z.array(z.string().trim().min(1, "Enter an ingredient."))
         .min(1, "Add at least one ingredient."),
     instructions: z.array(z.string().trim().min(1, "Enter a cooking step."))
