@@ -13,6 +13,10 @@ Start the server using the [setup instructions](../README.md). In Postman, add e
 | PATCH | `/recipes/:id` | Edit a recipe | Yes |
 | DELETE | `/recipes/:id` | Delete a recipe | Yes |
 
+For protected requests, the app sends `Authorization: Bearer <token>`. The server uses the ID from the login token to check who owns the recipe.
+
+Registration and recipe creation return `201`. Deleting a recipe returns `204` with no body. Other successful requests return `200`. Errors include a JSON `error` message. Invalid input returns `400`, a missing or expired token returns `401`, and a duplicate email returns `409`.
+
 ## Try it with two accounts
 
 1. Send a JSON body to `POST /users`. Replace the example password with your own test password of at least 8 characters.

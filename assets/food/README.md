@@ -1,7 +1,3 @@
-# DishBook recipe photography
+# DishBook covers
 
-Six dish images generated with ChatGPT for this project. Files are bundled locally, with no image service calls at runtime.
-
-Subjects: chicken shawarma wraps, fattoush, pancakes, spaghetti bolognese, chocolate mug cake, and hummus. Art direction: warm natural daylight, cream linen, olive accents, recognizable food, and no text/logos.
-
-The six sample recipes each use the matching image. These are illustrative recipe images, not photographs of a specific user's cooking.
+I used ChatGPT to generate the six food images. They are included with the app. Each recipe stores the name of the selected cover in PostgreSQL.

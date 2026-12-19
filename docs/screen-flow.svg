@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="855" viewBox="0 0 980 855" role="img" aria-label="Screen flow">
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#A85136"/></marker>
+  </defs>
+  <rect width="980" height="855" rx="24" fill="#faf7f2"/>
+  <g font-family="Arial,sans-serif" fill="#344B38" font-size="19">
+    <text x="45" y="50" font-size="16" letter-spacing="3" fill="#A85136" font-weight="bold">DISHBOOK</text>
+    <text x="45" y="100" font-size="36" font-weight="bold">Screen flow</text>
+    <g fill="none" stroke="#A85136" stroke-width="2.5" marker-end="url(#arrow)">
+      <path d="M279 165H364"/>
+      <path d="M615 165H701"/>
+      <path d="M162 199V226H819V201"/>
+      <path d="M937 165H955V320H615"/>
+      <path d="M490 354V470"/>
+      <path d="M365 320H162V470"/>
+      <path d="M615 344H819V470"/>
+      <path d="M615 493H701"/>
+      <path d="M702 527H616"/>
+    </g>
+    <rect x="45" y="131" width="233" height="68" rx="16" fill="#DEE5D6"/>
+    <text x="161.5" y="172" text-anchor="middle" fill="#344B38" font-weight="bold">Welcome</text>
+    <rect x="365" y="131" width="250" height="68" rx="16" fill="#DEE5D6"/>
+    <text x="490" y="172" text-anchor="middle" fill="#344B38" font-weight="bold">Register</text>
+    <rect x="702" y="131" width="233" height="68" rx="16" fill="#DEE5D6"/>
+    <text x="818.5" y="172" text-anchor="middle" fill="#344B38" font-weight="bold">Log in</text>
+    <rect x="365" y="286" width="250" height="68" rx="16" fill="#344B38"/>
+    <text x="490" y="327" text-anchor="middle" fill="white" font-weight="bold">My cookbook</text>
+    <rect x="45" y="472" width="233" height="68" rx="16" fill="#DEE5D6"/>
+    <text x="161.5" y="513" text-anchor="middle" fill="#344B38" font-weight="bold">Profile</text>
+    <rect x="365" y="472" width="250" height="68" rx="16" fill="#DEE5D6"/>
+    <text x="490" y="513" text-anchor="middle" fill="#344B38" font-weight="bold">Recipe details</text>
+    <rect x="702" y="472" width="233" height="68" rx="16" fill="#DEE5D6"/>
+    <text x="818.5" y="513" text-anchor="middle" fill="#344B38" font-weight="bold">Add / edit recipe</text>
+    <g text-anchor="middle" font-size="16" fill="#A85136">
+      <text x="490" y="250">Already registered</text>
+      <text x="783" y="302">Login successful</text>
+      <text x="557" y="419">Open recipe</text>
+      <text x="870" y="419">Add new</text>
+      <text x="658" y="480">Edit</text><text x="658" y="552">Save</text>
+    </g>
+    <path d="M45 598H935" stroke="#D4D6CB"/>
+    <text x="45" y="646" font-weight="bold">My cookbook</text><text x="266" y="646">Search by name or ingredient and filter by category.</text>
+    <text x="45" y="696" font-weight="bold">Recipe details</text><text x="266" y="696">Confirm deletion to return to the cookbook. Cancel to stay here.</text>
+    <text x="45" y="746" font-weight="bold">Add / edit recipe</text><text x="266" y="746">Save to view the recipe or cancel to go back.</text>
+    <text x="45" y="796" font-weight="bold">Profile</text><text x="266" y="796">Log out to return to Welcome.</text>
+  </g>
+</svg>

@@ -1,12 +1,5 @@
 # DishBook screen flow
 
-```text
-Welcome → Log In → My Cookbook
-                      ├─ Open a recipe → Recipe Details
-                      │                   ├─ Edit → Add/Edit Recipe → Details
-                      │                   └─ Confirm delete → My Cookbook
-                      ├─ Add → Add/Edit Recipe → Recipe Details
-                      └─ Profile → Log out → Welcome
-```
+![Welcome, registration, login, cookbook, profile, details and the recipe form](screen-flow.svg)
 
-Search and category filters are part of My Cookbook.
+New users register, then log in. Returning users can go straight to Log in. After logout, the user must sign in again to open the cookbook.

@@ -1,29 +1,40 @@
 # DishBook
 
-[GitHub repository](https://github.com/aseelyassin/DishBook)
+I made DishBook so I could keep the recipes I actually use in one place. I can look up a dish by an ingredient I have at home, check the steps and change the recipe the next time I make it.
 
-I made DishBook to keep recipes I want to cook again in one place.
+The [Expo app](https://github.com/aseelyassin/DishBook) and the [Express API](https://github.com/aseelyassin/DishBook/tree/main/backend) are in the same repository. The app is in `src` and the API is in `backend`.
 
-## Project 2 progress
+## What works
 
-The Express API is in [backend](backend). Each user has a private cookbook in PostgreSQL. The Expo app still runs the Project 1 version with local recipes and a demo login. Connecting the two is the next step.
+- Create an account, log in and log out.
+- Add recipes with a cover, category, time, servings, ingredients, steps and notes.
+- Search by name or ingredient, filter by category and see recipe counts on the profile.
+- Open a recipe, edit it or delete it after confirming.
 
-### Run the API
+Each user starts with an empty cookbook. Express checks the login token and the recipe owner. PostgreSQL keeps the recipes when the app or server closes.
 
-Use Node.js 22.19 or newer and PostgreSQL. Create an empty database called `dishbook` in pgAdmin or with `createdb dishbook`. From the project folder, run
+## How to run it
+
+I used Node.js 22.19, PostgreSQL 17 and Expo SDK 58. Open two terminals in the project folder.
+
+### 1. Start the backend
+
+Create an empty PostgreSQL database named `dishbook` in pgAdmin. In the first terminal run
 
 ```sh
 cd backend
 npm install
 ```
 
-Copy `.env.example` to `.env` inside `backend`. Set `DATABASE_URL` to your PostgreSQL connection URL. For `JWT_SECRET`, generate a random value with the command below and paste the result into the file. Keep this file private.
+Copy `backend/.env.example` to `backend/.env`. Set `DATABASE_URL` to your PostgreSQL connection URL. Replace the username, password, host and port with your own values. Keep the API port at 3000 for the examples below.
+
+Generate a value for `JWT_SECRET` with this command and paste the result into `backend/.env`.
 
 ```sh
 node -p "require('crypto').randomBytes(32).toString('hex')"
 ```
 
-Run these commands in the same terminal to create the tables, generate Prisma Client and start Express.
+In the same terminal, create the tables, generate Prisma Client and start Express.
 
 ```sh
 npx prisma db push
@@ -31,57 +42,51 @@ npx prisma generate
 npm start
 ```
 
-Open [localhost on port 3000](http://localhost:3000/) to check that the API is running.
+Open [http://localhost:3000](http://localhost:3000). You should see “DishBook API is running!” Leave this terminal open.
 
-### Test the API
+### 2. Start Expo
 
-Use `POST /users` to register and `POST /auth` to log in. The [API guide](backend/README.md) has examples to try in Postman. The demo login below only works in the Expo app.
+In the second terminal, stay in the main project folder. By default the app tries the Expo host on port 3000. To set the address yourself, copy the top-level `.env.example` to `.env` and set `EXPO_PUBLIC_API_URL`.
 
-## Run the Project 1 Expo app
+| Where I run the app | Example API address |
+| --- | --- |
+| Web on the same computer or iOS Simulator | `http://localhost:3000` |
+| Android Studio emulator | `http://10.0.2.2:3000` |
+| Phone with Expo Go | `http://192.168.1.20:3000` |
 
-Open a second terminal in the project folder and run
+For a phone, use the computer’s actual Wi-Fi IPv4 address in place of the example. On Windows I can find it with `ipconfig`. Both devices need to be on the same Wi-Fi. Check that the API opens in the phone browser and that Windows allows Node.js on the private network. Keep database details and the JWT secret in the backend only.
 
 ```sh
 npm install
 npx expo start
 ```
 
-Then press `w` to open the app in a web browser.
+Press `w` for web or scan the QR code using Expo Go for SDK 58. After changing the address, restart Expo with `npx expo start --clear`.
 
-## Demo login
+## How to test it
 
-- Email: `chef@dishbook.com`
-- Password: `Dish1234!`
+1. Tap **Create account**. Enter a name, a test email and a password with at least 8 characters. Log in with the same details. There is no shared demo account.
+2. Add a recipe. Try leaving the ingredients blank first, then fill them in and save.
+3. Edit the time, go back and search for an ingredient. Try a category that has no matches, then clear the filters.
+4. Log out from Profile. Create another account with a different email and check that its cookbook is empty.
+5. Log back into the first account. Restart the API and reopen the app. Log in to check the edited recipe is still there.
+6. Cancel a deletion, then confirm it. If that was the last recipe, the cookbook should stay empty after restarting.
 
-## Features
+Run `npm test` in the main folder for the form and search tests. The [API guide](backend/README.md) also explains how to check permissions with two accounts.
 
-- Browse six sample recipes and open their ingredients and cooking steps.
-- Search by name or ingredient and filter by category.
-- Add and edit recipes, or confirm before deleting one.
-- Keep changes on the same device after closing the app.
-- View recipe counts in Profile and log out.
+## Project files
 
-## Known limitations
+- [Screen flow](docs/screen-flow.svg)
+- [Database relationship](docs/database.svg)
+- [API endpoints and example requests](backend/README.md)
+- [Screenshots](docs/SCREENSHOTS.md)
 
-The app still saves recipes on the device. Signing up through the API won’t create a login in the Expo app yet.
+## Testing and limits
 
-## Screen flow and screenshots
+I used Chrome on Windows with the Expo web build and a local Express server. I checked that the iOS and Android bundles build. I haven't tested the full flow in Expo Go or a native development build.
 
-- [Screen-flow diagram](docs/SCREEN-FLOW.md)
-- [Screenshots of the six main screens](docs/SCREENSHOTS.md)
+The app needs a connection to the API. I keep the token in memory, so closing or refreshing the app means logging in again. Tokens last one hour. Recipes are private and the cover choices are limited to six included images.
 
-## Testing
+## AI use
 
-- Project 1 was tested in a web browser on Windows using Expo’s web build.
-- The API was tested separately on Windows with Node.js 22.19 and PostgreSQL 17. The tests covered login, invalid requests, private recipes and saving changes across server restarts.
-- Testing the full flow from Expo Go is still pending.
-
-## Project 1 submitted version
-
-I made the ZIP from the exact commit tagged [`final-submission`](https://github.com/aseelyassin/DishBook/tree/final-submission).
-
-## AI disclosure
-
-I used AI to learn and understand the code and to help with the app’s design, including the logo. I used ChatGPT to generate the dish images.
-
-For Project 2, I used AI to adapt the MyTasksAPI examples to DishBook, implement the backend, test the routes and write the setup instructions.
+I used ChatGPT for the dish images and design ideas. I also used AI to help write and understand the code, adapt the MyTasksAPI examples, test the app and prepare the documentation.
